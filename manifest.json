@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Camp.site",
+  "version": "0.1.0",
+  "description": "Automatically maps your research into an interactive canvas as you browse.",
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "sidePanel",
+    "scripting",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "side_panel": {
+    "default_path": "dist/src/sidebar/index.html"
+  },
+
+  "action": {
+    "default_title": "Camp.site"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/src/canvas/index.html", "dist/assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
